@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SXJ HACK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(-45deg,#020024,#090979,#00d4ff,#000);
+    background-size: 400% 400%;
+    animation: bgMove 8s infinite alternate;
+    color: white;
+    text-align: center;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0%}
+    100% {background-position: 100%}
+}
+
+.box {
+    margin: 80px auto;
+    padding: 25px;
+    width: 320px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.5);
+    box-shadow: 0 0 25px #00ffff;
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    color: #00ffff;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 5px #00ffff;}
+    to {text-shadow: 0 0 20px #00ffff;}
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(45deg,#00ffff,#00ff99);
+    animation: btn 2s infinite alternate;
+}
+
+@keyframes btn {
+    from {box-shadow: 0 0 5px #00ffff;}
+    to {box-shadow: 0 0 20px #00ff99;}
+}
+
+#main { display: none; }
+
+.timer {
+    font-size: 45px;
+    margin-top: 10px;
+}
+
+.result {
+    font-size: 35px;
+    margin-top: 10px;
+}
+
+.big { color: #00ff00; }
+.small { color: #ff4444; }
+
+.history {
+    margin-top: 15px;
+    max-height: 150px;
+    overflow-y: auto;
+    text-align: left;
+    font-size: 14px;
+}
+
+.history div {
+    padding: 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+    <h2>SXJ HACK</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">LOGIN</button>
+</div>
+
+<!-- MAIN -->
+<div class="box" id="main">
+    <h2>SXJ HACK</h2>
+    <div class="timer" id="timer">30</div>
+    <div class="result" id="result">START</div>
+
+    <h3>History</h3>
+    <div class="history" id="history"></div>
+</div>
+
+<script>
+let pass = localStorage.getItem("sxj_pass") || "sxj55667";
+
+function login(){
+    let p = document.getElementById("password").value;
+    if(p === pass){
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("main").style.display="block";
+        start();
+    } else {
+        alert("Wrong Password");
+    }
+}
+
+let time = 30;
+let historyArr = [];
+
+function start(){
+    setInterval(()=>{
+        time--;
+        document.getElementById("timer").innerText = time;
+
+        if(time <= 0){
+            predict();
+            time = 30;
+        }
+    },1000);
+}
+
+function predict(){
+    let r = Math.floor(Math.random()*10);
+    let txt = r>5 ? "BIG" : "SMALL";
+
+    let res = document.getElementById("result");
+    res.innerText = txt;
+    res.className = "result " + (txt=="BIG"?"big":"small");
+
+    historyArr.unshift(txt);
+    if(historyArr.length>10) historyArr.pop();
+
+    showHistory();
+}
+
+function showHistory(){
+    let h = document.getElementById("history");
+    h.innerHTML="";
+    historyArr.forEach((v,i)=>{
+        let d=document.createElement("div");
+        d.innerText=(i+1)+". "+v;
+        h.appendChild(d);
+    });
+}
+</script>
+
+</body>
+</html>
